@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: '2121'
+      TRUST_PROXY: '1'
+      DATABASE_PATH: /app/data/2121.sqlite
+      BACKUP_DIR: /app/backups
+      APP_URL: https://${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN in .env}
+    volumes:
+      - app_data:/app/data
+      - app_backups:/app/backups
+    restart: unless-stopped
+  proxy:
+    image: caddy:2
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN in .env}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+volumes:
+  app_data:
+  app_backups:
+  caddy_data:
+  caddy_config:

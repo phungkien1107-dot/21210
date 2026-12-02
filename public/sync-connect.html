@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kết nối Extension · 2121</title><link rel="stylesheet" href="/style.css"><script type="module" src="/sync-connect.js"></script></head>
+<body><main class="connection-page">
+<header><a class="logo-lockup" href="/#settings"><img src="/logo.svg" width="36" height="36" alt=""><strong>2121</strong></a><a href="/#settings">Quay lại Cài đặt</a></header>
+<div class="page-heading"><div><p class="eyebrow">KẾT NỐI DỮ LIỆU</p><h1>Ghép nối Extension</h1></div></div><p id="session" class="notice" role="status"></p>
+<div class="grid-two"><section class="panel"><h2>1. Khai báo shop</h2>
+<form id="pair-form">
+<label>ID Extension<input name="extensionId" required pattern="[a-p]{32}" maxlength="32" autocapitalize="none" spellcheck="false" aria-describedby="extension-help"></label>
+<p class="small muted" id="extension-help">Mở từ popup sẽ tự điền ID. Backend cần thêm ID vào SYNC_EXTENSION_IDS trong .env rồi khởi động lại.</p>
+<label>Sàn<select name="platform"><option value="shopee">Shopee</option><option value="tiktok">TikTok Shop</option></select></label>
+<label>Mã shop<input name="shopId" required maxlength="100"></label>
+<label>Tên shop<input name="shopName" required maxlength="160"></label>
+<p class="small muted">Thông tin shop do bạn khai báo, đang chờ xác minh với sàn.</p>
+<button type="submit" class="primary wide" disabled>Tạo mã dùng một lần</button>
+</form></section><section class="panel"><h2>2. Nhập mã vào popup</h2>
+<p class="muted">Mã chỉ dùng một lần, có hiệu lực 5 phút.</p>
+<label>Mã ghép nối<input id="code" readonly autocomplete="off"></label><p id="expiry"></p>
+<p class="notice small">Shopee / TikTok Shop chưa có nguồn đọc tự động hoặc định dạng báo cáo đã xác minh. Ghép nối chỉ xác lập quyền nhận dữ liệu của 2121.</p></section></div>
+<section class="panel"><div class="section-bar"><h2>Kết nối đã tạo</h2><span class="small muted">Ngắt kết nối giữ dữ liệu</span></div><label>Shop<select id="shops"></select></label>
+<div class="toolbar"><button id="revoke" disabled>Ngắt kết nối</button><button id="delete" class="danger-button" disabled>Xóa dữ liệu shop</button></div></section>
+<p id="message" class="connection-feedback" role="status" aria-live="polite"></p>
+</main></body></html>

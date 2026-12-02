@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đồng bộ 2121</title><link rel="stylesheet" href="popup.css"><script type="module" src="popup.js"></script></head>
+<body><header><span class="brand">2121</span><span class="eyebrow">TIỆN ÍCH CỬA HÀNG</span></header><h1>Đồng bộ dữ liệu</h1><p class="intro">Kết nối an toàn với tài khoản 2121.</p>
+<section class="pair-panel"><h2>Kết nối 2121</h2>
+<form id="pair-form">
+<label>Địa chỉ 2121<input name="base" type="url" value="http://localhost:2121" required></label>
+<details><summary>ID tiện ích</summary><code id="extension-id"></code></details>
+<button id="open-pair" type="button">Mở 2121 để tạo mã</button>
+<label>Mã ghép nối một lần<input name="code" required maxlength="64" autocomplete="off"></label>
+<button type="submit" class="primary">Kết nối 2121</button></form></section>
+<section><h2>Cửa hàng</h2><label>Shop đang chọn<select id="shops"><option value="">Chưa có kết nối</option></select></label>
+<p id="backend"></p><p id="status" role="status"></p><p id="updated"></p><p id="next"></p>
+<div class="actions"><button id="update" class="primary" disabled>Cập nhật ngay</button><button id="disconnect" disabled>Ngắt kết nối</button></div></section>
+<p id="error" role="alert"></p>
+</body></html>

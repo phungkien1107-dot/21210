@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "2121 · Đồng bộ cửa hàng",
+  "version": "1.0.0",
+  "minimum_chrome_version": "102",
+  "description": "Ghép nối với 2121 và hiển thị khả năng đồng bộ cửa hàng đã được xác minh.",
+  "permissions": ["alarms", "storage"],
+  "optional_host_permissions": [
+    "http://localhost:2121/*",
+    "http://127.0.0.1:2121/*",
+    "https://*/*"
+  ],
+  "background": {"service_worker": "service-worker.js", "type": "module"},
+  "action": {"default_popup": "popup.html"}
+}

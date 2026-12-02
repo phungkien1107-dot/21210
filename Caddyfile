@@ -1,0 +1,5 @@
+{$PUBLIC_DOMAIN} {
+    reverse_proxy app:2121 {
+        flush_interval -1
+    }
+}

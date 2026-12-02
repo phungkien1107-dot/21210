@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F8F9FC">
+  <meta name="description" content="Không gian quản lý khách hàng và kinh doanh của shop 2121.">
+  <title>2121 · Quản lý hội thoại</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/shop-health.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <div id="toast" role="status" aria-live="polite"><span id="toast-text"></span><button id="toast-close" type="button" aria-label="Đóng thông báo">×</button></div>
+  <section id="login" class="login-screen" aria-labelledby="login-title">
+    <div class="login-panel">
+      <div class="logo-lockup"><img src="/logo.svg" alt="" width="38" height="38"><strong>2121</strong></div>
+      <p class="eyebrow login-eyebrow">KHÔNG GIAN QUẢN LÝ CỬA HÀNG</p>
+      <h1 id="login-title">Chào mừng trở lại</h1>
+      <p class="muted login-description">Đăng nhập để tiếp tục công việc tại 2121.</p>
+      <form id="login-form">
+        <label>Tên đăng nhập<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="6" maxlength="100"></label>
+        <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required minlength="6" maxlength="256"></label>
+        <div id="login-error" class="error" role="alert"></div>
+        <button type="submit" class="primary wide">Đăng nhập</button>
+      </form>
+    </div>
+  </section>
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="logo-lockup" href="#waiting" aria-label="2121 · Khách chờ xử lý">
+        <img src="/logo.svg" width="36" height="36" alt=""><span class="brand-copy"><strong>2121</strong><small>Không gian cửa hàng</small></span>
+      </a>
+      <nav id="navigation" aria-label="Điều hướng chính"></nav>
+      <div class="sidebar-bottom">
+        <div class="shop-details" aria-label="Cấu hình hiện tại">
+          <span id="shop-hours"></span>
+          <span id="ai-label"></span>
+        </div>
+        <button id="logout" class="text-button">Đăng xuất</button>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button id="sidebar-toggle" class="icon-button" type="button" aria-controls="navigation" aria-expanded="true" aria-label="Thu gọn điều hướng">☰</button>
+        <a href="#waiting" class="mobile-brand" aria-label="2121 · Khách chờ">2121</a>
+        <div class="session-info">
+          <span id="today"></span>
+          <span id="connection" class="connection" role="status">Đang kết nối…</span>
+        </div>
+        <div class="header-actions">
+          <button id="sound" class="quiet">Bật âm thanh</button>
+          <button id="notifications" class="quiet">Bật thông báo</button>
+          <button id="logout-mobile" class="text-button">Đăng xuất</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <div class="page-heading">
+          <div>
+            <p id="page-group" class="eyebrow"></p>
+            <h1 id="page-title">Khách chờ xử lý</h1>
+            <p id="page-description" class="muted"></p>
+          </div>
+          <div id="page-actions"></div>
+        </div>
+        <div id="connection-error" class="error" role="alert" hidden></div>
+        <section id="content" aria-labelledby="page-title"></section>
+      </main>
+    </div>
+  </div>
+  <nav id="mobile-navigation" aria-label="Điều hướng điện thoại" hidden></nav>
+  <dialog id="more-menu" class="bottom-sheet" aria-labelledby="more-title"><div class="modal-header"><h2 id="more-title">Tất cả chức năng</h2><button type="button" id="more-close" class="icon-button" aria-label="Đóng menu">×</button></div><nav id="more-navigation" aria-label="Các chức năng khác"></nav></dialog>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <h2 id="modal-title"></h2>
+      <button type="button" id="modal-close" class="icon-button" aria-label="Đóng cửa sổ">×</button>
+    </div>
+    <div id="modal-content"></div>
+  </dialog>
+</body>
+</html>
